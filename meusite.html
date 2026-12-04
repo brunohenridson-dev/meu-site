@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio de Bruno Henridson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #292929;
+        font-family: 'Roboto', sans-serif;
+    }
+
+    header {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        background-color: #142B45;
+        color: whitesmoke;
+        padding: 10px 30px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    header h2 {
+        font-family: "Kaushan Script", cursive;
+        font-weight: 400;
+        font-size: 2rem;
+        margin: 0;
+    }
+
+    .direitinha {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .direitinha a {
+        text-decoration: none;
+    }
+
+    h2 {
+        font-family: 'Roboto', sans-serif;
+        padding: 2px;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+        margin-top: 0;
+        margin-bottom: 12px;
+        color: #ffffff;
+    }
+
+    p {
+        font-family: 'Roboto', sans-serif;
+        line-height: 1.5;
+    }
+
+    .fa-instagram, .fa-linkedin, .fa-github {
+        font-size: 32px;
+        transition: color 0.2s ease, text-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .fa-instagram {
+        color: aliceblue;
+    }
+
+    .fa-linkedin {
+        color: lightblue;
+    }
+
+    .fa-github {
+        color: #F1F5F9;
+    }
+
+    .fa-instagram:hover, .fa-linkedin:hover, .fa-github:hover {
+        color: #38bdf8;
+        text-shadow: 0 0 7px #38bdf8;
+        transform: translateY(-2px);
+    }
+
+    /* Seção Sobre Mim */
+    .ficarImagem {
+        max-width: 1100px;
+        margin: 30px auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        align-items: center;
+        gap: 30px;
+    }
+
+    #fotominha {
+        width: 75%;
+        max-width: 340px;
+        justify-self: center;
+        border-radius: 3px;
+        display: block;
+    }
+
+    .caixinha {
+        background-color: #362B25;
+        color: #F1F5F9;
+        border: 1px solid #524138;
+        border-radius: 8px;
+        padding: 24px;
+        height: fit-content;
+    }
+
+    .caixinha h2 {
+        margin-top: 0;
+        font-size: 1.5rem;
+        color: #ffffff;
+    }
+
+    .caixinha p {
+        margin-top: 0;
+        margin-bottom: 12px;
+        line-height: 1.6;
+        color: #e2e8f0;
+    }
+
+    .caixinha p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Seção Projetos */
+    .secao-projetos {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    #projeto {
+        color: white;
+        text-align: center;
+        border-bottom: 2px solid #7dd3fc;
+        padding-bottom: 8px;
+        margin-bottom: 28px;
+    }
+
+    .gridinho {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .caixinha1, .caixinha2, .caixinha3, .caixinha4 {
+        background-color: #252220;
+        border: 1px solid #383330;
+        border-radius: 8px;
+        padding: 18px;
+        color: #F1F5F9;
+        display: flex;
+        flex-direction: column;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .caixinha1:hover, .caixinha2:hover, .caixinha3:hover, .caixinha4:hover {
+        border-color: #38bdf8;
+        transform: translateY(-3px);
+    }
+
+    .caixinha1 p, .caixinha2 p, .caixinha3 p, .caixinha4 p {
+        margin-top: 14px;
+        margin-bottom: 0;
+        font-size: 0.95rem;
+        color: #cbd5e1;
+    }
+
+    #calculadoraIMA, #razor, #socket, #futebol {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        object-position: top;
+        border-radius: 5px;
+        display: block;
+    }
+
+    /* Seção Tecnologias */
+    .secao-tecnologias {
+        max-width: 1100px;
+        margin: 50px auto;
+        padding: 0 20px;
+    }
+
+    #titulo-tech {
+        color: white;
+        text-align: center;
+        border-bottom: 2px solid #7dd3fc;
+        padding-bottom: 8px;
+        margin-bottom: 28px;
+    }
+
+    .grid-tech {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .tech-card {
+        background-color: #252220;
+        border: 1px solid #383330;
+        border-radius: 8px;
+        width: 135px;
+        height: 125px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        color: #F1F5F9;
+        font-size: 0.95rem;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tech-card:hover {
+        transform: translateY(-4px);
+        border-color: #38bdf8;
+    }
+
+    .tech-card i {
+        font-size: 38px;
+    }
+
+    .tech-badge-texto {
+        font-size: 1.5rem;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 6px;
+    }
+
+    /* Rodapé */
+    .rodape-contato {
+        margin-top: 60px;
+        background-color: #1c1c1c;
+        border-top: 1px solid rgba(125, 211, 252, 0.35);
+        padding: 28px 20px;
+        color: #F1F5F9;
+    }
+
+    .rodape-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .rodape-chamada h3 {
+        margin: 0 0 6px 0;
+        font-size: 1.1rem;
+        color: #ffffff;
+    }
+
+    .rodape-chamada p {
+        margin: 0;
+        font-size: 0.92rem;
+        color: #cbd5e1;
+    }
+
+    .rodape-links {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .rodape-email {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #7dd3fc;
+        text-decoration: none;
+        font-size: 0.92rem;
+        padding: 8px 12px;
+        border: 1px solid rgba(125, 211, 252, 0.3);
+        border-radius: 6px;
+        transition: border-color 0.2s ease, color 0.2s ease;
+        word-break: break-all;
+    }
+
+    .rodape-email:hover {
+        color: #38bdf8;
+        border-color: #38bdf8;
+    }
+
+    .rodape-sociais {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .rodape-sociais a {
+        color: #F1F5F9;
+        font-size: 24px;
+        text-decoration: none;
+        transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .rodape-sociais a:hover {
+        color: #38bdf8;
+        transform: translateY(-2px);
+    }
+
+    /* =========================================
+       ADAPTAÇÃO PARA CELULARES E TABLETS
+       ========================================= */
+    @media (max-width: 768px) {
+        header {
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            padding: 16px 15px;
+            gap: 12px;
+        }
+
+        header h2 {
+            font-size: 1.7rem;
+        }
+
+        .ficarImagem {
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        #fotominha {
+            width: 60%;
+            max-width: 240px;
+        }
+
+        .caixinha {
+            padding: 18px;
+        }
+
+        .caixinha h2 {
+            font-size: 1.3rem;
+            text-align: center;
+        }
+
+        .gridinho {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        #calculadoraIMA, #razor, #socket, #futebol {
+            height: 180px;
+        }
+
+        .grid-tech {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .tech-card {
+            width: 100%;
+            height: 115px;
+        }
+
+        .rodape-container {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .rodape-links {
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .rodape-email {
+            justify-content: center;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h2>Portfólio de Bruno Henridson</h2>
+    <div class="direitinha">
+        <a href="https://github.com/brunohenridson-dev" target="_blank" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://www.instagram.com/henridson_/" target="_blank" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/bruno-henridson-a39877242/" target="_blank" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+        </a>
+    </div>
+</header>
+
+<section class="ficarImagem">
+    <img src="imagens/eu.png" id="fotominha" alt="Foto de Bruno Henridson">
+    <div class="caixinha">
+        <h2>Desenvolvedor Back-end &amp; Web | C# e JavaScript</h2>
+        <p>Sou estudante de Análise e Desenvolvimento de Sistemas, com foco no desenvolvimento de APIs e aplicações back-end em <strong>C#</strong>, além de interfaces web com <strong>HTML, CSS e JavaScript</strong>. Também exploro criação de jogos e lógica aplicada.</p>
+        <p>Na prática, já desenvolvi um jogo multiplayer em tempo real com <strong>Socket.IO</strong>, um sistema bancário orientado a objetos em <strong>C#</strong> e aplicações front-end interativas, como uma calculadora. Tenho conhecimento de inglês avançado e busco minha primeira oportunidade como estágio ou desenvolvedor júnior.</p>
+    </div>
+</section>
+
+<section class="secao-projetos">
+    <h2 id="projeto">Meus Projetos</h2>
+    <div class="gridinho">
+        <div class="caixinha1">
+            <h3>Calculadora</h3>
+            <a href="https://brunohenridson-dev.github.io/calculadora/calculadora.html" target="_blank">
+                <img src="imagens/Captura de tela 2026-12-01 1357446655.png" id="calculadoraIMA" alt="Projeto Calculadora">
+            </a>
+            <p>Calculadora simples que realiza desde soma até módulo e Bhaskara, com a lógica feita em JavaScript.</p>
+        </div>
+
+        <div class="caixinha2">
+            <h3>Interface em Razor</h3>
+            <a href="https://github.com/brunohenridson-dev/Interface-em-Razor/tree/main" target="_blank">
+                <img src="imagens/Captura de tela 2026-12-01 15011119.png" id="razor" alt="Projeto Interface em Razor">
+            </a>
+            <p>Interface web desenvolvida em C# com Razor, integrando lógica de back-end diretamente na renderização das páginas HTML.</p>
+        </div>
+
+        <div class="caixinha3">
+            <h3>Jogo em Tempo Real com Socket.IO</h3>
+            <a href="https://meu-jogo-python-1.onrender.com/" target="_blank">
+                <img src="imagens/Captura de tela 2026-12-01 150936.png" id="socket" alt="Projeto Jogo em Tempo Real">
+            </a>
+            <p>Jogo com modo online contra outras pessoas, chat em tempo real e modo contra a CPU, ligando a lógica em Python com a criação de interface web e hospedagem no Render.</p>
+        </div>
+
+        <div class="caixinha4">
+            <h3>Cadastro em Banco de Dados</h3>
+            <a href="https://github.com/brunohenridson-dev/forum-de-futebol-em-andamento/tree/main">
+            <img src="imagens/Captura de tela 2026-12-01 152258.png" id="futebol" alt="Projeto Cadastro em Banco de Dados">
+            </a>
+            <p>Sistema de cadastro em banco de dados para a criação de um mini-site de um fórum de futebol.</p>
+        </div>
+    </div>
+</section>
+
+<section class="secao-tecnologias">
+    <h2 id="titulo-tech">Minhas Tecnologias</h2>
+    <div class="grid-tech">
+        <div class="tech-card">
+            <span class="tech-badge-texto" style="background-color: #68217A; color: white;">C#</span>
+            <span>C#</span>
+        </div>
+        <div class="tech-card">
+            <span class="tech-badge-texto" style="background-color: #142B45; color: #38bdf8;">.NET</span>
+            <span>.NET / Razor</span>
+        </div>
+        <div class="tech-card">
+            <i class="fa-brands fa-js" style="color: #F7DF1E;"></i>
+            <span>JavaScript</span>
+        </div>
+        <div class="tech-card">
+            <i class="fa-solid fa-database" style="color: #38bdf8;"></i>
+            <span>SQL / MySQL</span>
+        </div>
+        <div class="tech-card">
+            <i class="fa-brands fa-html5" style="color: #E34F26;"></i>
+            <span>HTML / CSS</span>
+        </div>
+        <div class="tech-card">
+            <i class="fa-brands fa-git-alt" style="color: #F05032;"></i>
+            <span>Git</span>
+        </div>
+    </div>
+</section>
+
+<footer class="rodape-contato">
+    <div class="rodape-container">
+        <div class="rodape-chamada">
+            <h3>Bruno Henridson</h3>
+            <p>Disponível para oportunidades de estágio ou desenvolvedor júnior.</p>
+        </div>
+
+        <div class="rodape-links">
+            <a href="mailto:brunogalvao31415@gmail.com" class="rodape-email">
+                <i class="fa-solid fa-envelope"></i>
+                <span>brunogalvao31415@gmail.com</span>
+            </a>
+            <div class="rodape-sociais">
+                <a href="https://www.linkedin.com/in/bruno-henridson-a39877242/" target="_blank" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+                <a href="https://github.com/brunohenridson-dev" target="_blank" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
